@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\title{LaTex Note 2}
+\author{jimmy}
+\date{\today}
+
+\usepackage{amsmath} % required for align environment
+\usepackage[]{graphicx} % required for render images in a document
+
+
+\begin{document}
+	\tableofcontents
+	\maketitle
+
+\paragraph{Advanced Math} how to align the equations
+\begin{itemize}
+	\item include the package \textbf{amsmath}
+	\item use \textbf{*align} without line number
+	\item use \textbf{align} with line number
+\end{itemize}
+\begin{align}
+	&a = b + c\\
+	d &= e + f 
+\end{align}	% the character & mark the point of alignment 
+
+the energy equation
+\begin{equation}
+	E = mc^2
+	\label{eq:emc2}
+\end{equation}
+
+\paragraph{insert images}
+
+\begin{itemize}
+	\item include the oackage \textbf{graphicx}
+	\item make sure the image file is in the same folder as your tex file
+	\item use the environment figure with includegraphics[width]{filename}
+	\item add centering, caption and label if needed
+\end{itemize}
+
+\begin{figure}[h]%h means place right here
+	\centering
+	\includegraphics[width=0.5 \textwidth]{little cat} %width is required to make the display nice.
+	\caption{this is a cute little black cat. He has some unknown magical power.}
+	\label{fig:cat}
+\end{figure}
+
+\paragraph{Creating Tables}
+
+\begin{itemize}
+	\item table should be make with netted environment, table and tabular
+	\item the centering and [h] caption and label are same as adding a picture
+	\item use hline and h for boundary lines
+	\item use \texttt{7} to separate the items in a row 
+\end{itemize}
+
+\begin{table}[h]
+	\centering
+	\begin{tabular}{|c|c|c|} %c means columns, this can be replaces with:
+		% | means a vertical line \hline means horizontal line
+		\hline
+		name & age & city\\
+		\hline
+		alice & 23 & san francisco\\
+		\hline
+		john & 32 & berlin\\
+		\hline
+	\end{tabular}
+	
+	\caption{a table of some personal infomation}
+	\label{tab:people}
+	
+\end{table}
+
+\paragraph{crossing-referencing}
+
+as we can see in figure~\ref{fig:cat}, the lovely cat invoke a kind of affection within our hearts
+
+The result in statistic~\ref{tab:people} expose some private information which is useful for data-mining.
+
+the equation~\ref{eq:emc2} is very famous, introduced by einstien 
+
+
+\paragraph{table of contents}
+
+\begin{enumerate}
+	\item TOC is generated based on your section and subsection
+	\item simply add a \textbackslash tableofcontents after \textbackslash begin\{document\}
+\end{enumerate}
+
+
+\end{document}
