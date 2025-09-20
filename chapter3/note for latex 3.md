@@ -13,13 +13,7 @@ Fantastic — you've now mastered the **foundational and intermediate topics** o
  ✅ Adding ​**​cross-references​**​, ​**​tables of contents​**​, and working with ​**​labels​**​
  ✅ Writing ​**​math quickly and professionally​**​
 
-------
-
-You’re now ready to level up to the **NEXT PART** of the LaTeX journey:
-
-------
-
-# 📘 Part 4: **Advanced & Practical LaTeX Skills**
+#  **Advanced & Practical LaTeX Skills**
 
 In this part, we’ll go beyond the basics and learn how to:
 

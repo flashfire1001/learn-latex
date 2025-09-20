@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.8.30)  5 SEP 2025 22:40
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.8.30)  20 SEP 2025 14:11
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -491,17 +491,20 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 
 ]
+Underfull \vbox (badness 1983) has occurred while \output is active []
+
+
 
 [2]
 
 [3]
-Underfull \hbox (badness 3803) in paragraph at lines 379--380
+Underfull \hbox (badness 3803) in paragraph at lines 381--382
 \T1/lmtt/m/n/10 503 / why-[]is-[]preferable-[]to$[] \T1/ptm/m/n/10 and []$\T1/l
 mtt/m/n/10 https : / / tex . stackexchange . com / questions / 40492 /
  []
 
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 4
-05.
+07.
 (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )

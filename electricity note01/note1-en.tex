@@ -1,0 +1,196 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[UTF8]{inputenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{bm}
+\usepackage{mathrsfs} % Supports \mathscr command
+\usepackage{esint}
+
+\title{Summary of Electromagnetism Notes 01}
+\author{}
+\date{}
+
+\begin{document}
+	%\tableofcontents
+	\maketitle
+	
+	\section{Electrostatics}
+	
+	Electromagnetism can be summarized as "fields" and "paths," with the former being more fundamental. Fields have spatial distributions, and describing or calculating a field requires choosing an appropriate coordinate system. Coupled with basic vector analysis and preliminary knowledge of field theory in advanced mathematics, this enables a deeper understanding of the physical phenomena described. (After all, textual explanations can never fully replace the mathematical expressions of formulas.)
+
+	\subsection{Fundamental Laws of Electrostatics}
+	\begin{enumerate}
+		\item Conservation of charge
+		\item Coulomb's law: the interaction between two stationary point charges
+		\[
+		F = \frac{1}{4\pi\varepsilon_{0}} \frac{q_{1} q_{2}}{r^{2}}, \quad \text{along the line connecting the charges}
+		\]
+		\item Principle of superposition of electric fields
+	\end{enumerate}
+	
+	\subsection{Two Fundamental Theorems of Electrostatics Derived from Coulomb's Law}
+	\[
+	\begin{cases}
+		\text{Gauss's theorem} & \oint \bm{E} \cdot \mathrm{d}\bm{S} = \frac{1}{\varepsilon_{0}} \sum q, \\
+		\text{Circulation theorem} & \oint \bm{E} \cdot \mathrm{d}\bm{l} = 0.
+	\end{cases}
+	\]
+	The latter theorem provides the foundation for introducing the concept of electric potential. Each theorem reflects one aspect of the electrostatic field, and together they fully describe its properties.
+	
+	\subsection{Two Physical Quantities Describing an Electrostatic Field}
+	\begin{enumerate}
+		\item Electric field $\bm{E}$: the force experienced by a unit positive charge.
+		\item Electric potential $U$: the work done to move a unit positive charge against the electrostatic force.
+	\end{enumerate}
+	
+	\textbf{E} is a vector and follows vector superposition;  
+	$U$ is a scalar and adds numerically.
+	
+	\subsubsection{Relationship Between Electric Field and Potential}
+	\[
+	\begin{cases}
+		U(P) = \displaystyle\int_{P}^{\infty} \bm{E} \cdot \mathrm{d}\bm{l}, \\
+		E_{l} = -\frac{\partial U}{\partial l}, \quad \bm{E} = -\nabla U.
+	\end{cases}
+	\]
+	Given the distribution of one, the other can be determined. Both field and potential distributions can be obtained by superposition. Because the potential is a scalar, it is easier to superpose. One can calculate the potential first, then obtain the field via the gradient. For symmetric charge distributions, one may apply Gauss's theorem to find the field, then integrate to get the potential.
+	
+	\subsubsection{Examples of Important Electric Field Distributions}
+	\begin{enumerate}
+		\item Point charge: $E \propto 1/r^{2}$, radial; $U \propto 1/r$.
+		\item Infinitely long uniformly charged line: $E \propto 1/r$, $\Delta U \propto \Delta \ln r$ ($r$ is the transverse distance).
+		\item Infinite uniformly charged plane: $E = \sigma / (2\varepsilon_{0})$ (independent of distance), $\Delta U$ proportional to distance difference.
+		\item Uniformly charged spherical shell: inside $E = 0$, $U =$ constant; outside, field like that of a point charge at the center.
+		\item Uniformly charged solid sphere: inside $E \propto r$, $\Delta U \propto r^{2}$; outside, field like a point charge at the center.
+		\item Uniformly charged cylinder: inside $E = 0$, $U =$ constant; outside, field like that of a line charge along the axis.
+		\item Uniformly charged solid cylinder: inside $E \propto r$, $\Delta U \propto r^{2}$; outside, field like a line charge along the axis.
+		\item Electric dipole: $U \propto p\cos\theta / r^{2}$, $E \propto -\nabla(p \cdot \hat{r} / r^{2}) \propto 1/r^{3}$ ($p = ql$ is the dipole moment).
+		\item Dipole layer: $U \propto -\Omega$, $E \propto \nabla \Omega$ ($\Omega$ is the solid angle subtended by the dipole layer at the field point).
+	\end{enumerate}
+	
+	\subsection{Forces on a Dipole}
+	\begin{enumerate}
+		\item Torque in a uniform external field: $\bm{L} = \bm{p} \times \bm{E}$.
+		\item Force in a non-uniform external field: $\bm{F} = \nabla(\bm{p} \cdot \bm{E})$.
+	\end{enumerate}
+	
+	\subsection{Electrostatic Equilibrium Conditions for Conductors}
+	\[
+	\begin{cases}
+		\text{Inside: } \bm{E} = 0, \ U = \text{constant}; \\
+		\text{Surface: equipotential, external } \bm{E} \text{ normal to surface.}
+	\end{cases}
+	\]
+	From Gauss's theorem:
+	\begin{itemize}
+		\item No net charge inside a conductor; charges reside on the surface. Surface charge density relates to field strength: $\sigma_{e} = \varepsilon_{0} E$.
+		\item Conductor shells:
+		\[
+		\begin{cases}
+			\text{If cavity is empty: } \bm{E} = 0, \ U = \text{constant}; \text{ inner surface uncharged.} \\
+			\text{If cavity contains charge: inner surface charge equals and opposite to total cavity charge.}
+		\end{cases}
+		\]
+	\end{itemize}
+	
+	\subsection{Electrostatic Energy}
+	\begin{enumerate}
+		\item Interaction energy of point charges:
+		\[
+		\begin{cases}
+			W_{\text{int}} = \dfrac{1}{4\pi\varepsilon_{0}} \sum\limits_{i=1}^{n} \displaystyle \sum\limits_{j=1}^{i-1} \dfrac{q_{i} q_{j}}{r_{ij}}, \\
+			W_{\text{int}} = \dfrac{1}{8\pi\varepsilon_{0}} 	
+			 \displaystyle \sum\limits_{\substack{i,j \\ i \neq j}}^{n} \dfrac{q_{i} q_{j}}{r_{ij}}, \\
+			W_{\text{int}} = \dfrac{1}{2} \sum\limits_{i=1}^{n} q_{i} U_{i}.
+		\end{cases}
+		\]
+		\item Electrostatic energy for continuous charge distributions:
+		\[
+		\begin{cases}
+			W_{e} = \dfrac{1}{2} \iiint \rho_{e} U \, \mathrm{d}V, \\
+			W_{e} = \dfrac{1}{2} \iint \sigma_{e} U \, \mathrm{d}S, \\
+			W_{e} = \dfrac{1}{2} \int \eta_{e} U \, \mathrm{d}l.
+		\end{cases}
+		\]
+		\item Energy of a charge in an external field: $W(P) = q U(P)$.
+		\item Potential energy of a dipole in an external field: $W_{e} = -\bm{p} \cdot \bm{E}$.
+	\end{enumerate}
+	
+	\subsection{Capacitance}
+	Definition: $C \equiv \dfrac{Q}{U}$ \newline
+	
+	Common capacitance formulas:
+	\begin{itemize}
+		\item Isolated spherical conductor: $C = 4\pi\varepsilon_{0} R$ ($R$ = radius);
+		\item Parallel-plate capacitor: $C = \dfrac{\varepsilon_{0} S}{d}$ ($S$ = plate area, $d$ = separation);
+		\item Concentric spherical capacitor: $C = \dfrac{4\pi\varepsilon_{0} R_{A} R_{B}}{R_{B} - R_{A}}$ ($R_A$, $R_B$ = inner and outer radii);
+		\item Coaxial cylindrical capacitor: $C = \dfrac{2\pi\varepsilon_{0} L}{\ln(R_{B}/R_{A})}$ ($R_A$, $R_B$ = inner and outer radii, $L$ = length).
+	\end{itemize}
+	
+	\subsection{Energy Stored in a Capacitor}
+	\[
+	W_{e} = \frac{Q^{2}}{2C} = \frac{1}{2} C U^{2} = \frac{1}{2} Q U.
+	\]
+	
+	\subsection{Uniqueness Theorem for Electrostatic Boundary Value Problems}
+	\textbf{Statement:} Given the geometry and relative positions of charged conductors, and either:
+	\[
+	\text{Either } 
+	\begin{cases}
+	U_k, & \text{each conductor's potential} \\
+	Q_k, & \text{total charge on each conductor}
+	\end{cases}
+	\]
+	where $k = 1,2,\dots$ labels the conductors, the electrostatic field distribution is uniquely determined.
+	
+	\subsubsection{Applications}
+	Electrostatic shielding:  
+	A grounded closed cavity divides space into two independent regions:
+	\begin{itemize}
+		\item Field outside the cavity depends only on external charges;
+		\item Field inside the cavity depends only on internal charges.
+	\end{itemize}
+	Method of images
+	
+	\subsection{Steady Current Fields}
+	\subsubsection*{Continuity Equation}
+	\[
+	\oiint_{(S)} \bm{j} \cdot \mathrm{d}\bm{S} = -\frac{\mathrm{d} q}{\mathrm{d} t}.
+	\]
+	
+	\subsubsection*{Steady-State Condition}
+	\[
+	\oiint_{(S)} \bm{j} \cdot \mathrm{d}\bm{S} = 0.
+	\]
+	
+	\subsubsection*{Differential Form of Ohm's Law}
+	\[
+	\bm{j} = \sigma (\bm{E} + \bm{K}).
+	\]
+	
+	\subsubsection*{Electromotive Force of a Circuit}
+	\[
+	\mathscr{E} \equiv \oiint_{(L)} \bm{K} \cdot \mathrm{d}\bm{l}.
+	\]
+	
+	\subsubsection*{Electromotive Force of a Power Source}
+	\[
+	\mathscr{E} = \int_{(\text{inside source})}^{+} \bm{K} \cdot \mathrm{d}\bm{l}.
+	\]
+	
+	\subsubsection*{Boundary Conditions}
+	\begin{itemize}
+		\item Normal component: $j_{2n} = j_{1n}$;
+		\item Tangential component: $E_{1t} = E_{2t}$.
+	\end{itemize}
+	
+	\subsubsection*{Refraction Law of Current Lines at Boundaries}
+	\[
+	\frac{\tan \theta_{1}}{\tan \theta_{2}} = \frac{\sigma_{1}}{\sigma_{2}}.
+	\]
+	
+\end{document}

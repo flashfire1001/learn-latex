@@ -1,0 +1,195 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{bm}
+\usepackage{mathrsfs} % 新增：支持 \mathscr 命令
+\usepackage{esint}
+
+\title{电磁学知识要点总结01}
+\author{}
+\date{}
+
+\begin{document}
+	%\tableofcontents % 自动生成目录
+	\maketitle
+	
+	\section{静电场}
+	
+	% \begin{abstract}
+		
+	% \end{abstract}
+	电磁学内容可归结为“场”和“路”，前者更基本。“场”有空间分布，描述和计算“场”时需要取适当坐标系。加上基础的矢量分析内容和对高等数学中场论初步的知识，我们会对供述所描述的物理性质有更深刻彻底的认识。（毕竟，文字的说教永远代替不了公式本身的数学表述）
+	\subsection{静电场的基本规律}
+	\begin{enumerate}
+		\item 电荷守恒
+		\item 库仑定律：两静止点电荷之间的相互作用力
+		\[
+		F = \frac{1}{4\pi\varepsilon_{0}} \frac{q_{1} q_{2}}{r^{2}}, \quad \text{方向沿连线}
+		\]
+		\item 场强叠加原理
+	\end{enumerate}
+	
+	\subsection{从库仑定律可导出静电场的两条基本定理}
+	\[
+	\begin{cases}
+		\text{高斯定理} & \oint \bm{E} \cdot \mathrm{d}\bm{S} = \frac{1}{\varepsilon_{0}} \sum q, \\
+		\text{环路定理} & \oint \bm{E} \cdot \mathrm{d}\bm{l} = 0.
+	\end{cases}
+	\]
+	后者是引进“电势”概念的前提。两定理各反映静电场的一个侧面，结合起来全面反映了静电场的性质。
+	
+	\subsection{描述静电场的两个物理量}
+	\begin{enumerate}
+		\item 电场强度 $\bm{E}$：电场作用在单位正电荷上的力。
+		\item 电势 U：运输移动单位正电荷克服静电力做的功就是电势。
+	\end{enumerate}
+	
+	\textbf{E} 是矢量，矢量叠加；
+	U 是标量，数值叠加。
+	
+	\subsubsection{电场强度与电势的关系}
+	\[
+	\begin{cases}
+		U(P) = \displaystyle\int_{P}^{\infty} \bm{E} \cdot \mathrm{d}\bm{l}, \\
+		E_{l} = -\frac{\partial U}{\partial l}, \quad \bm{E} = -\nabla U.
+	\end{cases}
+	\]
+	已知其中之一的分布，即可求另一个的分布。场强和电势的分布都可用叠加法求得。由于电势是标量，容易叠加。可先求出电势，然后通过梯度运算求出场强。对于一些对称的带电体，可以先用高斯定理求出电场，然后用积分得到电势。
+	
+	\subsubsection{一些重要电场分布实例}
+	\begin{enumerate}
+		\item 点电荷：$E \propto 1/r^{2}$，径向；$U \propto 1/r$。
+		\item 无限长均匀带电直线：$E \propto 1/r$，$\Delta U \propto \Delta\ln r$（$r$ 为横向距离）。
+		\item 无穷大均匀带电平面：$E = \sigma / (2\varepsilon_{0})$ 与距离无关，$\Delta U$ 正比于距离差。
+		\item 均匀带电球壳：内部 $E = 0$，$U = $ 常量；外部电场与位于球心的点电荷电场分布无异。
+		\item 均匀带电球体：内部 $E \propto r$，$\Delta U \propto r^{2}$；外部电场与位于球心的点电荷电场分布无异。
+		\item 均匀带电圆筒：内部 $E = 0$，$U = $ 常量；外部电场与位于轴线的线电荷电场分布无异。
+		\item 均匀带电圆柱：内部 $E \propto r$，$\Delta U \propto r^{2}$；外部电场与位于轴线的线电荷电场分布无异。
+		\item 电偶极子：$U \propto p\cos\theta / r^{2}$，$E \propto -\nabla(p \cdot \hat{r} / r^{2}) \propto 1/r^{3}$（$p = ql$ 为电偶极矩）。
+		\item 电偶极层：$U \propto -\Omega$，$E \propto \nabla\Omega$（$\Omega$ 为偶极层对场点所张立体角）。
+	\end{enumerate}
+	
+	\subsection{偶极子受力}
+	\begin{enumerate}
+		\item 在均匀外场中所受力矩：$\bm{L} = \bm{p} \times \bm{E}$。
+		\item 在非均匀外场中所受力：$\bm{F} = \nabla(\bm{p} \cdot \bm{E})$。
+	\end{enumerate}
+	
+	\subsection{导体的静电平衡条件}
+	\[
+	\begin{cases}
+		\text{内部 } \bm{E} = 0, \ U = \text{常量}; \\
+		\text{表面为等势面，外部 } \bm{E} \text{ 沿法向。}
+	\end{cases}
+	\]
+	由高斯定理可以进一步得到
+	\begin{itemize}
+		\item 导体内部无净电荷，电荷只分布在导体表面，面电荷密度与电场强度的关系为：$\sigma_{e} = \varepsilon_{0} E$。
+		\item 导体壳：
+		\[
+		\begin{cases}
+			\text{若腔内无带电体，则}\text{腔内 } \bm{E} = 0, \ U = \text{常量}; \ \text{壳的内表面不带电。} \\
+			\text{若腔内有带电体，则}\text{壳的内表面带电总量与腔内带电体带电总量等值异号。}
+		\end{cases}
+		\]
+	\end{itemize}
+	
+	\subsection{静电能}
+	\begin{enumerate}
+		\item 点电荷组的相互作用能：
+		\[
+		\begin{cases}
+			W_{\text{互}} = \dfrac{1}{4\pi\varepsilon_{0}} \sum\limits_{i=1}^{n} \displaystyle \sum\limits_{j=1}^{i-1} \dfrac{q_{i} q_{j}}{r_{ij}}, \\
+			W_{\text{互}} = \dfrac{1}{8\pi\varepsilon_{0}} 	
+			 \displaystyle \sum\limits_{\substack{i,j \\ i \neq j}}^{n} \dfrac{q_{i} q_{j}}{r_{ij}}, \\
+			W_{\text{互}} = \dfrac{1}{2} \sum\limits_{i=1}^{n} q_{i} U_{i}.
+		\end{cases}
+		\]
+		\item 电荷连续分布的静电能：
+		\[
+		\begin{cases}
+			W_{e} = \dfrac{1}{2} \iiint \rho_{e} U \, \mathrm{d}V, \\
+			W_{e} = \dfrac{1}{2} \iint \sigma_{e} U \, \mathrm{d}S, \\
+			W_{e} = \dfrac{1}{2} \int \eta_{e} U \, \mathrm{d}l.
+		\end{cases}
+		\]
+		\item 电荷在外场中的能量：$W(P) = q U(P)$。
+		\item 电偶极子在外电场中的电势能：$W_{e} = -\bm{p} \cdot \bm{E}$。
+	\end{enumerate}
+	
+	\subsection{电容}
+	电容定义式：$C \equiv \dfrac{Q}{U}$ \newline
+	
+	常见电容器电容公式：
+	\begin{itemize}
+		\item 孤立导体球：$C = 4\pi\varepsilon_{0} R$（$R$ —— 球的半径）；
+		\item 平行板电容器：$C = \dfrac{\varepsilon_{0} S}{d}$（$S$ —— 极板面积，$d$ —— 极板间隔）；
+		\item 同心球形电容器：$C = \dfrac{4\pi\varepsilon_{0} R_{A} R_{B}}{R_{B} - R_{A}}$（$R_{A}, R_{B}$ —— 内外球半径）；
+		\item 同轴柱形电容器：$C = \dfrac{2\pi\varepsilon_{0} L}{\ln(R_{B}/R_{A})}$（$R_{A}, R_{B}$ —— 内外筒半径，$L$ —— 长度）。
+	\end{itemize}
+	
+	\subsection{电容器储能}
+	\[
+	W_{e} = \frac{Q^{2}}{2C} = \frac{1}{2} C U^{2} = \frac{1}{2} Q U.
+	\]
+	
+	\subsection{静电边值问题的唯一性定理}
+	\textbf{表述：} 给定各带电导体的几何形状、相互位置和下列条件之一：
+	\begin{enumerate}[label=(\arabic*)]
+		\item 每个导体电势$U_k$
+		\item 每个导体上总电量$Q_k$ 
+	\end{enumerate}
+	其中 $k = 1,2,\dots$ 为导体的编号。 一旦满足这个条件，空间电场的恒定分布被唯一确定。
+	\subsubsection{应用}
+	静电屏蔽
+	接地闭合空腔导体把空间分成互不影响的两部分：
+	\begin{itemize}
+		\item 导体空腔以外空间的场强仅由外部的电荷分布决定，不受内部电荷变化的影响；
+		\item 导体空腔以内空间的场强仅由内部的电荷分布决定，不受外部电荷变化的影响。
+	\end{itemize}
+	电像法
+	
+	
+	\subsection{恒定电流场}
+	\subsubsection*{电流连续方程}
+	\[
+	\oiint_{(S)} \bm{j} \cdot \mathrm{d}\bm{S} = -\frac{\mathrm{d} q}{\mathrm{d} t}.
+	\]
+	
+	\subsubsection*{恒定条件}
+	\[
+	\oiint_{(S)} \bm{j} \cdot \mathrm{d}\bm{S} = 0.
+	\]
+	
+	\subsubsection*{欧姆定律微分形式}
+	\[
+	\bm{j} = \sigma (\bm{E} + \bm{K}).
+	\]
+	
+	\subsubsection*{回路电动势}
+	\[
+	\mathscr{E} \equiv \oiint_{(L)} \bm{K} \cdot \mathrm{d}\bm{l}.
+	\]
+	
+	\subsubsection*{电源电动势}
+	\[
+	\mathscr{E} = \int_{(\text{电源内})}^{+} \bm{K} \cdot \mathrm{d}\bm{l}.
+	\]
+	
+	\subsubsection*{边界条件}
+	\begin{itemize}
+		\item 法向边界条件：$j_{2n} = j_{1n}$；
+		\item 切向边界条件：$E_{1t} = E_{2t}$。
+	\end{itemize}
+	
+	\subsubsection*{电流线在边界上的折射定律}
+	\[
+	\frac{\tan \theta_{1}}{\tan \theta_{2}} = \frac{\sigma_{1}}{\sigma_{2}}.
+	\]
+	
+\end{document}
